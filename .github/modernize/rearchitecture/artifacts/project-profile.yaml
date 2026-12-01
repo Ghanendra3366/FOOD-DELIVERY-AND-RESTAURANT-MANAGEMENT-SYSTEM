@@ -1,0 +1,46 @@
+project:
+  scope_path: "."
+  loc: 2629
+  languages: [HTML, CSS, JavaScript]
+  git: false
+  structure:
+    assets: "Static image and icon asset directories"
+    css: "Shared visual stylesheets"
+    docs: "Existing project and UI documentation"
+    js: "Vanilla JavaScript application logic"
+    pages: "Public, customer, admin, employee, and delivery HTML pages"
+  notes: "Small static HTML/CSS/vanilla JavaScript marketplace UI; no Node or database manifest was present in the repository inventory."
+
+assessment:
+  change_type: rewrite
+  rationale: |
+    The requested modernization moves customer password/session/cart/order authority
+    from browser storage into a new Node.js/Express and PostgreSQL server while keeping
+    the existing HTML/CSS/vanilla JavaScript UI. The requested scope is customer-only.
+  transformations:
+    - fromStack: "Static HTML/CSS/vanilla JavaScript with browser localStorage"
+      fromStackVersion: "Existing project; no version manifest identified"
+      toStack: "Node.js/Express + PostgreSQL"
+      toStackVersion: "Not specified by user"
+  grouping_needed: false
+  deep_planning: false
+
+progress_sync:
+  run_id: "3025925e-05b2-4973-b270-625305d90d93"
+  grouping_mode: "none"
+  execution_mode: "undecided"
+  plan_start_time: "2026-11-22T16:23:49Z"
+  plan_completed_time: "2026-11-22T16:24:54Z"
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: 6
+  completed_phases: 0
+  total_modules: 1
+  completed_modules: 0
+  total_tasks: 9
+  completed_tasks: 0
+  total_commits: 0
+  build_verified: false
+  test_verified: false

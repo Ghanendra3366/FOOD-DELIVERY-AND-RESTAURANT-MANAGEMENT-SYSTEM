@@ -1,136 +1,93 @@
-<!doctype html>
-
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <meta content="THE MARKETS customer experience" name="description" />
-    <title>Checkout | THE MARKETS</title>
-    <link href="../../css/main.css" rel="stylesheet" />
-  </head>
-  <body>
-    <div class="dashboard-layout">
-      <aside class="dashboard-sidebar">
-        <a class="brand" href="../../index.html"
-          ><span class="brand-mark">TM</span><span>THE MARKETS</span></a
-        >
-        <nav aria-label="Customer navigation" class="dashboard-sidebar__nav">
-          <a href="dashboard.html">Dashboard</a
-          ><a href="restaurants.html">Restaurants</a
-          ><a href="search.html">Search Food</a
-          ><a href="categories.html">Categories</a
-          ><a aria-current="page" href="cart.html">Cart · 2</a
-          ><a href="orders.html">Orders</a
-          ><a href="track-order.html">Track Order</a
-          ><a href="wishlist.html">Wishlist</a><a href="reviews.html">Reviews</a
-          ><a href="offers.html">Offers</a><a href="addresses.html">Addresses</a
-          ><a href="profile.html">Profile</a
-          ><a href="notifications.html">Notifications</a
-          ><a href="support.html">Support</a
-          ><a class="js-logout" href="../public/login.html">Logout</a>
-        </nav>
-      </aside>
-      <main class="dashboard-main">
-        <header class="dashboard-topbar">
-          <div>
-            <p class="eyebrow">Customer area</p>
-            <h1>Checkout</h1>
-          </div>
-          <div class="cluster">
-            <span class="badge badge--info">📍 Demo City</span
-            ><a
-              aria-label="Notifications"
-              class="icon-button"
-              href="notifications.html"
-              >🔔</a
-            ><a class="btn btn--outline btn--sm" href="profile.html">Aarav</a>
-          </div>
-        </header>
-        <div class="dashboard-content">
-          <section class="two-column">
-            <div class="stack">
-              <section class="surface stack">
-                <div class="split">
-                  <h2>Delivery address</h2>
-                  <a class="btn btn--outline btn--sm" href="addresses.html"
-                    >Change address</a
-                  >
-                </div>
-                <label class="form-check"
-                  ><input checked="" name="address" type="radio" />
-                  <strong>Home</strong> · 12 Market Road, Demo City · +91 90000
-                  00000</label
-                ><a class="btn btn--ghost btn--sm" href="addresses.html"
-                  >Add new address</a
-                >
-              </section>
-              <section class="surface stack">
-                <h2>Order items</h2>
-                <div class="split">
-                  <span>Butter Chicken × 1</span><strong>₹349</strong>
-                </div>
-                <div class="split">
-                  <span>Veg Biryani × 1</span><strong>₹279</strong>
-                </div>
-              </section>
-              <form action="order-details.html" class="surface form-grid">
-                <div class="form-group">
-                  <label class="form-label" for="instructions"
-                    >Delivery instructions</label
-                  ><textarea
-                    class="form-control"
-                    id="instructions"
-                    placeholder="Building, gate, or landmark"
-                    rows="3"
-                  ></textarea>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="checkout-coupon"
-                    >Coupon code</label
-                  ><input
-                    class="form-control"
-                    id="checkout-coupon"
-                    value="SPICE20"
-                  />
-                </div>
-                <fieldset class="form-grid">
-                  <legend class="form-label">Payment method</legend>
-                  <label class="form-check"
-                    ><input checked="" name="payment" type="radio" /> Cash on
-                    delivery</label
-                  ><label class="form-check"
-                    ><input name="payment" type="radio" /> UPI</label
-                  ><label class="form-check"
-                    ><input name="payment" type="radio" /> Credit / Debit
-                    card</label
-                  ><label class="form-check"
-                    ><input name="payment" type="radio" /> Net banking</label
-                  >
-                </fieldset>
-                <button class="btn btn--primary" type="submit">
-                  Place demo order
-                </button>
-              </form>
-            </div>
-            <aside class="price-summary">
-              <h2>Final summary</h2>
-              <div class="split"><span>Subtotal</span><span>₹628</span></div>
-              <div class="split">
-                <span>Discount</span><span class="text-success">−₹50</span>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Review and place your THE MARKETS demo order"/>
+  <title>Checkout | THE MARKETS</title>
+  <link href="../../css/main.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a class="brand" href="../../index.html"><span class="brand-mark">TM</span><span>THE MARKETS</span></a>
+      <nav class="dashboard-sidebar__nav" aria-label="Customer navigation">
+        <a href="dashboard.html">Dashboard</a><a href="restaurants.html">Restaurants</a><a href="search.html">Search Food</a><a href="categories.html">Categories</a><a href="cart.html">Cart (0)</a><a href="orders.html">Orders</a><a href="profile.html">Profile</a><a class="js-logout" href="../public/login.html">Logout</a>
+      </nav>
+    </aside>
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div><p class="eyebrow">Customer area</p><h1>Checkout</h1></div>
+        <a class="btn btn--outline btn--sm" href="profile.html">My account</a>
+      </header>
+      <div class="dashboard-content">
+        <section class="empty-state" hidden id="checkout-empty">
+          <span class="empty-state__icon" aria-hidden="true">🛒</span>
+          <h2>Your cart is empty</h2>
+          <p class="muted">Add an item before starting checkout.</p>
+          <a class="btn btn--primary" href="restaurants.html">Browse restaurants</a>
+        </section>
+        <section class="two-column" hidden id="checkout-content">
+          <form class="surface form-grid" id="checkout-form" novalidate>
+            <section class="stack">
+              <h2>Delivery details</h2>
+              <div class="form-group">
+                <label class="form-label" for="checkout-saved-address">Use a saved address</label>
+                <select class="form-control" id="checkout-saved-address">
+                  <option value="">Enter a new delivery address</option>
+                </select>
+                <a class="caption" href="addresses.html">Manage saved addresses</a>
               </div>
-              <div class="split"><span>Delivery</span><span>₹29</span></div>
-              <div class="split"><span>Tax</span><span>₹32</span></div>
-              <div class="price-summary__total">
-                <span>Total</span><span>₹639</span>
+              <div class="form-group">
+                <label class="form-label" for="delivery-address">Delivery address</label>
+                <textarea class="form-control" id="delivery-address" autocomplete="street-address" required rows="3"></textarea>
               </div>
-              <p class="caption">
-                No payment is processed in this static demo.
-              </p>
-            </aside>
-          </section>
-        </div>
-      </main>
-    </div>
-    <script defer="True" src="../../js/app.js"></script>
-  </body>
+              <div class="form-group">
+                <label class="form-label" for="delivery-phone">Phone</label>
+                <input class="form-control" id="delivery-phone" autocomplete="tel" required type="tel"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="instructions">Delivery instructions (optional)</label>
+                <textarea class="form-control" id="instructions" placeholder="Building, gate, or landmark" rows="2"></textarea>
+              </div>
+            </section>
+            <section class="stack">
+              <h2>Order items</h2>
+              <div class="stack" id="checkout-items"></div>
+            </section>
+            <section class="surface form-grid" id="checkout-offer-section">
+              <h2>Offer code</h2>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="checkout-offer-code">Coupon code</label>
+                  <input class="form-control" id="checkout-offer-code" maxlength="32" autocomplete="off"/>
+                </div>
+                <button class="btn btn--outline" id="checkout-offer-apply" type="button">Apply</button>
+                <button class="btn btn--ghost" hidden id="checkout-offer-remove" type="button">Remove</button>
+              </div>
+              <p class="caption" hidden id="checkout-offer-feedback" role="status"></p>
+            </section>
+            <fieldset class="form-grid">
+              <legend class="form-label">Payment</legend>
+              <label class="form-check"><input checked name="payment" type="radio" value="cod"/> Cash on delivery</label>
+            </fieldset>
+            <p class="caption">Online payment is not available. Pay the delivery partner in cash.</p>
+            <p class="form-error" hidden role="alert"></p>
+            <button class="btn btn--primary" type="submit">Place order</button>
+          </form>
+          <aside class="price-summary">
+            <h2>Order summary</h2>
+            <div class="split"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div>
+            <div class="split"><span>Discount</span><span id="checkout-discount">₹0</span></div>
+            <div class="split"><span>Delivery</span><span id="checkout-delivery">₹0</span></div>
+            <div class="split"><span>Tax</span><span id="checkout-taxes">₹0</span></div>
+            <div class="price-summary__total"><span>Total</span><span id="checkout-total">₹0</span></div>
+            <a class="btn btn--outline" href="cart.html">Back to cart</a>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script defer src="../../js/app.js"></script>
+</body>
 </html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Search the live THE MARKETS food menu"/>
+  <title>Search food | THE MARKETS</title>
+  <link href="../../css/main.css" rel="stylesheet"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a aria-label="THE MARKETS home" class="brand" href="../../index.html"><span class="brand-mark">TM</span><span>THE MARKETS</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html">Home</a>
+        <a href="restaurants.html">Restaurants</a>
+        <a aria-current="page" href="search.html">Search food</a>
+        <a href="categories.html">Categories</a>
+        <a href="offers.html">Offers</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--sm" href="../customer/cart.html">Cart</a>
+        <a class="btn btn--outline btn--sm" href="login.html">Login</a>
+        <a class="btn btn--primary btn--sm" href="register.html">Register</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container stack">
+        <p class="eyebrow">Menu search</p>
+        <h1>Find food you actually want.</h1>
+        <p class="lead">Search dishes, restaurants, and categories from the current menu.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container stack">
+        <form action="search.html" class="filter-bar" id="food-search-form" method="get">
+          <label class="sr-only" for="food-search-query">Search food or restaurant</label>
+          <input class="form-control" id="food-search-query" name="query" placeholder="Try biryani, chicken, or a restaurant" type="search"/>
+          <select aria-label="Food category" class="form-control" id="food-search-category" name="category">
+            <option value="">All categories</option>
+          </select>
+          <select aria-label="Restaurant" class="form-control" id="food-search-restaurant" name="restaurant">
+            <option value="">All restaurants</option>
+          </select>
+          <select aria-label="Result type" class="form-control" id="food-search-type" name="type">
+            <option value="all">Food and restaurants</option>
+            <option value="food">Food only</option>
+            <option value="restaurants">Restaurants only</option>
+          </select>
+          <select aria-label="Price range" class="form-control" id="food-search-price" name="price">
+            <option value="">Any price</option>
+            <option value="under-300">Under ₹300</option>
+            <option value="300-500">₹300–₹500</option>
+            <option value="over-500">Over ₹500</option>
+          </select>
+          <button class="btn btn--primary" type="submit">Search</button>
+        </form>
+        <p class="muted" id="food-search-summary" aria-live="polite">Loading menu…</p>
+        <section class="stack" id="search-restaurants-section">
+          <div class="section-heading"><h2>Restaurants</h2></div>
+          <div class="grid grid--3" id="search-restaurant-results"></div>
+        </section>
+        <section class="stack" id="search-food-section">
+          <div class="section-heading"><h2>Food</h2></div>
+          <div class="grid grid--3" id="search-food-results"></div>
+        </section>
+        <section class="empty-state" hidden id="food-search-empty">
+          <span class="empty-state__icon">⌕</span>
+          <h2>No matching food found</h2>
+          <p class="muted">Try another dish, restaurant, or category.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">© 2026 THE MARKETS · Customer ordering</div>
+  </footer>
+  <script defer src="../../js/app.js"></script>
+</body>
+</html>

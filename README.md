@@ -1,59 +1,89 @@
 # THE MARKETS
 
-THE MARKETS is a food delivery and restaurant management system being developed as a B.Tech CSE group project.
+THE MARKETS is a food-delivery university project. Its customer account, cart, checkout, and order history use an Express API and PostgreSQL; passwords are hashed on the server and customer data is never read from browser storage.
 
-The current milestone is a **static HTML5 and CSS3 prototype**. It intentionally contains no JavaScript, backend, database, authentication, payment, or API integration. The page structure and naming are being prepared so that the project can later evolve into a full-stack application.
+GitHub project: [Ghanendra3366/FOOD-DELIVERY-AND-RESTAURANT-MANAGEMENT-SYSTEM](https://github.com/Ghanendra3366/FOOD-DELIVERY-AND-RESTAURANT-MANAGEMENT-SYSTEM).
 
-## Product roles
+## Requirements
 
-- Public visitor — discover food, restaurants, offers, and help resources.
-- Customer — browse, order, track deliveries, and manage their account.
-- Restaurant employee — manage a restaurant, menu, orders, and offers.
-- Delivery partner — receive, update, and complete delivery assignments.
-- Root admin — supervise users, restaurants, orders, payments, and system activity.
+- Node.js 22 or newer and npm.
+- PostgreSQL 15 or newer, running locally or reachable through `DATABASE_URL`.
 
-## Current repository status
+## Run locally (Windows PowerShell)
 
-The inherited prototype is kept in place during the architecture phase so no useful work is lost. It will be incrementally migrated from the current flat `pages/` layout into role-based page folders; see [docs/architecture.md](docs/architecture.md).
+1. Create a PostgreSQL role and database, for example:
 
-## Static-phase rules
+   ```sql
+   CREATE ROLE themarkets LOGIN PASSWORD 'use-a-unique-local-password';
+   CREATE DATABASE themarkets OWNER themarkets;
+   ```
 
-- Use only HTML5 and CSS3.
-- Use semantic HTML, reusable component classes, and CSS custom properties.
-- Do not add JavaScript, frameworks, package managers, APIs, databases, or fake authentication.
-- Keep all UI data fictional and suitable for later API replacement.
+2. From this project directory, install packages and create a private environment file:
 
-## Team workflow
+   ```powershell
+   npm install
+   Copy-Item .env.example .env
+   ```
 
-`main` stays stable and documentation-only initially. Create feature branches from it:
+3. Edit `.env` and set `DATABASE_URL` to your PostgreSQL username, password, host, port, and database. Generate a new session secret:
 
-```text
-main
-├── feature/lead
-├── feature/member-2
-├── feature/member-3
-└── feature/member-4
+   ```powershell
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+   ```
+
+   Paste the output into `SESSION_SECRET`. Never commit `.env` or use the example secret.
+
+4. Create the database tables and seed the menu:
+
+   ```powershell
+   npm run db:migrate
+   ```
+
+5. To enable the private staff areas, create staff accounts from an interactive terminal. The password prompt is hidden; public registration creates customer accounts only:
+
+   ```powershell
+   npm run account:create
+   ```
+
+   Choose `admin`, `employee`, or `delivery`. No default staff credentials are created.
+
+6. Start the website and open <http://127.0.0.1:3000>:
+
+   ```powershell
+   npm start
+   ```
+
+   Do not open the HTML files as `file://`; the pages require the API and session cookie served by Express.
+
+## Tests
+
+Run the validation suite:
+
+```powershell
+npm test
 ```
 
-Do not make implementation commits directly on `main`. Use Conventional Commits, for example `feat: add public restaurant listing` or `docs: add project architecture`.
+For the API/PostgreSQL integration test, use a separate disposable test database: set `DATABASE_URL` to that database, run `npm run db:migrate`, set `TEST_DATABASE_URL` to the same test database, then run `npm run test:integration`. The integration test creates and removes its test accounts/orders.
 
-Detailed branch, commit, and pull-request guidance is in [docs/contribution-guide.md](docs/contribution-guide.md).
+## Customer flow
 
-## Documentation
+Register with a 12-character-minimum password, log in as a customer, search the menu, and check out with cash on delivery. The login page supports customer, administrator, restaurant employee, and delivery-partner roles; each role can access only its own dashboard. Staff accounts must first be provisioned by an authorized local operator with `npm run account:create`.
 
-- [Architecture](docs/architecture.md)
-- [Page map](docs/page-map.md)
-- [Roles](docs/roles.md)
-- [UI guidelines](docs/ui-guidelines.md)
-- [Future backend migration](docs/future-backend.md)
-- [Contribution guide](docs/contribution-guide.md)
+The customer area also supports editable profile and password details, saved delivery addresses, a customer-owned wishlist, reviews for purchased food, server-validated offer codes, order notifications, and saved support requests. These records persist in PostgreSQL and are scoped to the logged-in customer.
 
-## Running the static prototype
+Order tracking displays the status saved on the order; it does not simulate delivery steps or provide a live map. Orders currently start as `confirmed` because restaurant fulfilment and status updates are not connected. Support requests are stored, but support-agent replies are not connected. Online payments are not available.
 
-Open `index.html` in a modern browser, or serve the project folder with any static web server. No installation step is required.
+## Production deployment
 
+The app requires HTTPS in production, a strong unique `SESSION_SECRET`, `SESSION_COOKIE_SECURE=true`, an exact HTTPS `APP_ORIGIN`, and a PostgreSQL connection with TLS as required by the database host. Configure `TRUST_PROXY=true` only behind a trusted single reverse proxy. Run `npm run db:migrate` as a deployment release step, then run `npm start`. Use a managed PostgreSQL service with backups, restricted network access, and a least-privilege database role. Keep secrets in the hosting provider's secret manager.
 
+This repository contains the server-side customer ordering baseline, not a payment system or a complete restaurant operations platform. Configure HTTPS hosting, production database credentials/backups, privacy/retention policies, monitoring, and operational incident response before exposing it publicly.
 
-## Frontend demo login
+## Project layout
 
-See `docs/demo-login.md` for the available Customer, Staff, Delivery Partner, and Admin demo accounts. The current login/cart behavior is frontend-only and is intended for prototype/demo use.
+- `index.html`, `pages/`, `css/` — existing HTML/CSS interface
+- `js/app.js` — customer UI and same-origin API requests
+- `server/` — Express application, sessions, validation, and database access
+- `database/migrations/` — PostgreSQL schema and initial menu
+- `scripts/migrate.js` — transactional schema migration runner
+- `docs/` — product and team documentation
