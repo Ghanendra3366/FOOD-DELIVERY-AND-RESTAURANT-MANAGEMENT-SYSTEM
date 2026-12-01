@@ -1,5 +1,6 @@
 "use strict";
 
+const express = require("express");
 const { readConfig } = require("./server/config");
 const { createPool } = require("./server/db");
 const { createApp } = require("./server/app");
@@ -14,4 +15,4 @@ const config = readConfig({
   TRUST_PROXY: "true"
 });
 
-module.exports = createApp({ pool: createPool(config), config });
+module.exports = createApp({ pool: createPool(config), config, app: express() });

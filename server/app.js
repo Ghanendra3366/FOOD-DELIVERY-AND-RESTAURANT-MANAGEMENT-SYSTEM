@@ -62,8 +62,8 @@ class HttpError extends Error {
   }
 }
 
-function createApp({ pool, config }) {
-  const app = express();
+function createApp({ pool, config, app: application = express() }) {
+  const app = application;
   const sessionCookieName = config.cookieSecure ? "__Host-themarkets.sid" : "themarkets.sid";
   const PgSession = connectPgSimple(session);
   const sessionStore = new PgSession({
