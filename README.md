@@ -81,7 +81,7 @@ This repository contains the server-side customer ordering baseline, not a payme
 
 ### Deploying on Vercel
 
-Connect this repository to Vercel with the project root as the Root Directory. Vercel detects the root Express entry point; the `vercel-build` script publishes the homepage, public pages, and shared assets to its CDN. Customer and staff pages stay behind the Express role checks.
+Connect this repository to Vercel with the project root as the Root Directory. `vercel.json` selects the Express framework and root request handler; the `vercel-build` script publishes the homepage, public pages, and shared assets to its CDN. Customer and staff pages stay behind the Express role checks.
 
 Set these Vercel environment variables for the deployments that need them:
 
