@@ -79,6 +79,20 @@ The app requires HTTPS in production, a strong unique `SESSION_SECRET`, `SESSION
 
 This repository contains the server-side customer ordering baseline, not a payment system or a complete restaurant operations platform. Configure HTTPS hosting, production database credentials/backups, privacy/retention policies, monitoring, and operational incident response before exposing it publicly.
 
+### Deploying on Vercel
+
+Connect this repository to Vercel with the project root as the Root Directory. Vercel detects the root Express entry point; the `vercel-build` script publishes the homepage, public pages, and shared assets to its CDN. Customer and staff pages stay behind the Express role checks.
+
+Set these Vercel environment variables for the deployments that need them:
+
+- `DATABASE_URL` — connection URL for a reachable managed PostgreSQL database.
+- `SESSION_SECRET` — a newly generated secret of at least 32 bytes.
+- `APP_ORIGIN` — the exact HTTPS origin for the production custom domain, with no trailing slash. If unset, the app uses the deployment's Vercel URL; configure it separately for a custom production domain.
+- `PGSSL=true` when required by the PostgreSQL provider.
+- `DATABASE_POOL_SIZE=3` to keep serverless database connections bounded; adjust to the provider's connection limit.
+
+Before using the site, run `npm run db:migrate` once with `DATABASE_URL` pointed at the production database. Do not use the local `.env` database URL for deployment, commit production credentials, or expose them in build logs. Use a separate database and environment variables for Preview deployments.
+
 ## Project layout
 
 - `index.html`, `pages/`, `css/` — existing HTML/CSS interface
