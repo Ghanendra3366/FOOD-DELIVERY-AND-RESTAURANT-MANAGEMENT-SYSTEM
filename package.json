@@ -4,24 +4,37 @@
   "private": true,
   "description": "THE MARKETS customer ordering application",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
-    "vercel-build": "node scripts/build-vercel.js",
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "vercel-build": "npm run build",
     "account:create": "node scripts/create-account.js",
-    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed-mongo.js",
+    "legacy:db:migrate": "node scripts/migrate.js",
     "test": "node --test",
     "test:integration": "node --test server/app.integration.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
+    "connect-mongo": "^6.0.0",
     "connect-pg-simple": "^10.0.0",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
     "express-session": "^1.18.2",
     "helmet": "^8.1.0",
-    "pg": "^8.16.3"
+    "mongoose": "^9.13.1",
+    "pg": "^8.16.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "vite": "^8.4.0"
   }
 }
