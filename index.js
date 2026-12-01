@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const path = require("node:path");
 const express = require("express");
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo").default;
 const helmet = require("helmet");
 const { createApiRouter, HttpError, safeEqual, cookieOptions } = require("./server/api");
 
